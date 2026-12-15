@@ -21,9 +21,12 @@
 
 <style>
   /* Three layers in the logo colours: navy, blue, slate.
-     Each layer lifts and shrinks slightly as you scroll, so the next
-     one looks like it sits underneath. Motion is switched off for
-     people who ask for reduced motion. */
+     Peel-away scroll: each layer lifts away and the layer underneath stays
+     perfectly still until it is fully uncovered. Done with CSS position:
+     sticky (no scroll JavaScript), so it stays smooth on phones. Each layer
+     sits in a .lw wrapper; every wrapper after the first is pulled up one
+     screen and given one screen of empty space at the end, so its layer is already parked at the
+     top of the screen, underneath, when the layer above starts to leave. */
   :root {
     --font: 'Instrument Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
     --navy: #0F172A;
@@ -39,7 +42,6 @@
   }
 
   * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
   body { margin: 0; font-family: var(--font); background: var(--page); color: var(--navy); -webkit-font-smoothing: antialiased; }
   main { isolation: isolate; overflow: clip; }
   img { max-width: 100%; display: block; }
@@ -51,14 +53,19 @@
   h3 { font-size: 1.125rem; line-height: 1.3; }
 
   .wrap { width: 100%; max-width: 70rem; margin: 0 auto; }
+  .lw { position: relative; }
+  .lw:nth-child(1) { z-index: 3; }
+  .lw:nth-child(2) { z-index: 2; }
+  .lw:nth-child(3) { z-index: 1; }
+  .lw + .lw { margin-top: -100svh; }
+  .lw + .lw::after { content: ""; display: block; height: 100svh; }
+  .lw + .lw > .layer { position: sticky; top: 0; }
   .layer {
     position: relative;
     display: flex; flex-direction: column;
     padding: 0 clamp(1.25rem, 5vw, 4.5rem) 4.5rem;
-    transform-origin: center bottom;
-    will-change: transform;
   }
-  .layer:not(:last-child) { border-radius: 0 0 3rem 3rem; box-shadow: 0 14px 34px rgba(4,18,57,.28); }
+  .lw:not(:last-child) > .layer { border-radius: 0 0 3rem 3rem; box-shadow: 0 14px 34px rgba(4,18,57,.28); }
 
   .btn {
     display: inline-flex; align-items: center; justify-content: center;
@@ -75,9 +82,18 @@
   .btn:focus-visible, a:focus-visible { outline: 3px solid var(--blue-light); outline-offset: 3px; }
 
   /* Layer 1: navy hero */
-  .hero { min-height: 94svh; background: var(--navy); color: var(--white); z-index: 3; }
-  .nav { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem 1.5rem; padding: 1.25rem 0; }
-  .brand img { height: 2.75rem; width: auto; }
+  .hero { min-height: 94svh; background: var(--navy); color: var(--white); padding-top: 4.5rem; }
+  /* Top bar: always visible, so the menu and the way home are never lost. */
+  .topbar {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 20;
+    padding: 0 clamp(1.25rem, 5vw, 4.5rem);
+    background: rgba(15,23,42,.9);
+    -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(255,255,255,.08);
+  }
+  .nav { display: flex; align-items: center; justify-content: space-between; gap: .75rem 1.5rem; min-height: 4.5rem; }
+  .brand { display: inline-flex; align-items: center; gap: .7rem; color: var(--white); font-weight: 700; font-size: 1.6rem; letter-spacing: -.02em; min-height: 2.75rem; }
+  .brand svg { width: 2.1rem; height: 2.1rem; flex: none; }
   .links { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem 1.6rem; font-size: .95rem; font-weight: 500; }
   .links a:not(.btn) { color: var(--slate-text); padding: .75rem 0; }
   .links a:not(.btn):hover { color: var(--white); }
@@ -96,7 +112,7 @@
   .hero { background: var(--navy); overflow: hidden; }
   .hero > .wrap { position: relative; z-index: 1; }
   .hero::before {
-    content: ""; position: absolute; left: 0; right: 0; bottom: 0; top: 5.5rem;
+    content: ""; position: absolute; left: 0; right: 0; bottom: 0; top: 4.5rem;
     background: url(/images/hero-paper-to-app.webp) right center / contain no-repeat;
     -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 12%, #000 82%, transparent 100%);
     mask-image: linear-gradient(to bottom, transparent 0, #000 12%, #000 82%, transparent 100%);
@@ -119,7 +135,7 @@
   }
 
   /* Layer 2: blue admin layer */
-  .admin { min-height: 96svh; background: var(--blue); color: var(--white); z-index: 2; justify-content: center; padding-top: 4.5rem; }
+  .admin { min-height: 96svh; background: var(--blue); color: var(--white); justify-content: center; padding-top: 7rem; }
   .lead { font-size: 1.2rem; max-width: 40rem; }
   .admin .lead { color: #EFF6FF; }
   .stack { display: flex; flex-direction: column; gap: 1.75rem; }
@@ -130,7 +146,7 @@
   .small-print { font-size: .9rem; color: #DBEAFE; }
 
   /* Layer 3: slate proof layer */
-  .proof { min-height: 100svh; background: var(--slate); color: var(--white); z-index: 1; justify-content: center; padding-top: 4.5rem; }
+  .proof { min-height: 100svh; background: var(--slate); color: var(--white); justify-content: center; padding-top: 7rem; }
   .proof .lead { color: var(--slate-text); }
   .proof-grid { display: flex; flex-wrap: wrap; gap: 2rem 3rem; align-items: center; }
   /* Video slot. When the 60 to 90 second DSPOps recut is ready, replace the
@@ -146,37 +162,43 @@
   .agency { padding: 1.25rem; border-radius: 14px; background: var(--slate-mid); display: flex; flex-direction: column; gap: .4rem; }
   .agency p { color: var(--slate-text); font-size: .95rem; }
 
-  .foot { background: var(--slate); color: #94A3B8; font-size: .875rem; padding: 0 clamp(1.25rem, 5vw, 4.5rem) 2.5rem; }
+  .foot { position: relative; background: var(--slate); color: #94A3B8; font-size: .875rem; padding: 0 clamp(1.25rem, 5vw, 4.5rem) 2.5rem; }
   .foot .wrap { border-top: 1px solid var(--slate-mid); padding-top: 1.5rem; display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; justify-content: space-between; }
   .foot a:hover { color: var(--white); }
 
   @media (max-width: 40rem) {
     .links a:not(.btn) { display: none; }
     .actions .btn { width: 100%; }
-    .layer:not(:last-child) { border-radius: 0 0 2rem 2rem; }
+    .lw:not(:last-child) > .layer { border-radius: 0 0 2rem 2rem; }
+    .brand { font-size: 1.35rem; }
   }
   @media (prefers-reduced-motion: reduce) {
-    html { scroll-behavior: auto; }
     *, *::before, *::after { transition: none !important; }
-    .layer { transform: none !important; scale: none !important; }
+    .lw + .lw { margin-top: 0; }
+    .lw + .lw::after { display: none; }
+    .lw + .lw > .layer { position: relative; }
   }
 </style>
 </head>
 <body>
+<header class="topbar">
+  <nav class="wrap nav" aria-label="Main">
+    <a class="brand" href="/" aria-label="Layerform home page"><svg viewBox="0 0 30 30" aria-hidden="true"><rect x="2" y="3" width="26" height="6" rx="2.5" fill="#FFFFFF"/><rect x="2" y="12" width="21" height="6" rx="2.5" fill="#2563EB"/><rect x="2" y="21" width="26" height="6" rx="2.5" fill="#CBD5E1"/></svg><span>Layerform</span></a>
+    <div class="links">
+      <a href="#examples">What we build</a>
+      <a href="#demo">Our work</a>
+      <a href="#agencies">For agencies</a>
+      <a class="btn" href="https://cal.eu/layerform/discovery-call">Book a free demo</a>
+    </div>
+  </nav>
+</header>
+
 <main>
 
   <!-- Layer 1 -->
+  <div class="lw">
   <section class="layer hero" id="top">
     <div class="wrap" style="flex:1;display:flex;flex-direction:column">
-      <nav class="nav" aria-label="Main">
-        <a class="brand" href="#top"><img src="/images/logo-on-dark.svg" alt="Layerform" width="132" height="36"></a>
-        <div class="links">
-          <a href="#examples">What we build</a>
-          <a href="#demo">Our work</a>
-          <a href="#agencies">For agencies</a>
-          <a class="btn" href="https://cal.eu/layerform/discovery-call">Book a free demo</a>
-        </div>
-      </nav>
 
       <div class="hero-body">
         <div class="hero-text">
@@ -193,8 +215,10 @@
       </div>
     </div>
   </section>
+  </div>
 
   <!-- Layer 2 -->
+  <div class="lw">
   <section class="layer admin" id="examples">
     <div class="wrap stack">
       <h2>Admin work,<br>cut down.</h2>
@@ -208,8 +232,10 @@
       <p class="small-print">These are examples, not a fixed menu. Every system is built for one business.</p>
     </div>
   </section>
+  </div>
 
   <!-- Layer 3 -->
+  <div class="lw">
   <section class="layer proof" id="demo">
     <div class="wrap stack">
       <h2>See it working before you pay.</h2>
@@ -235,6 +261,7 @@
       <p class="small-print" style="color:#94A3B8">Already running: DSPOps, a full system we built for delivery companies.</p>
     </div>
   </section>
+  </div>
 
 </main>
 
@@ -246,37 +273,31 @@
 </footer>
 
 <script>
-  // Peel-away effect: each layer stays put while the next one slides up
-  // behind it, and shrinks a little as it is scrolled past.
+  // Menu links. The layers are parked on top of each other while you
+  // scroll, so the browser's own jump-to-section lands in the wrong place.
+  // This works out where each section really starts and scrolls there.
   (function () {
-    var layers = Array.prototype.slice.call(document.querySelectorAll('.layer'));
+    var bar = document.querySelector('.topbar');
     var reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
-    var heights = [], stops = [], queued = false;
-
-    function measure() {
-      heights = layers.map(function (l) { return l.offsetHeight; });
-      stops = []; var t = 0;
-      heights.forEach(function (h) { stops.push(t); t += h; });
-      paint();
+    function layerStart(layer) {
+      var wrap = layer.parentNode;
+      return wrap.offsetTop + (wrap.offsetHeight - layer.offsetHeight);
     }
-    function paint() {
-      queued = false;
-      var y = Math.max(0, window.scrollY || document.documentElement.scrollTop || 0);
-      layers.forEach(function (layer, i) {
-        if (reduced.matches) { layer.style.transform = 'none'; layer.style.scale = 'none'; return; }
-        var natural = stops[i] - y;
-        if (i > 0) { layer.style.transform = 'translate3d(0,' + (Math.min(natural, 0) - natural) + 'px,0)'; }
-        if (i < layers.length - 1) {
-          var p = Math.max(0, Math.min(1, (y - stops[i]) / heights[i]));
-          layer.style.scale = String(1 - 0.065 * p * p);
-        }
-      });
-    }
-    window.addEventListener('scroll', function () { if (!queued) { queued = true; requestAnimationFrame(paint); } }, { passive: true });
-    window.addEventListener('resize', measure);
-    window.addEventListener('load', measure);
-    if (document.fonts && document.fonts.ready) { document.fonts.ready.then(measure); }
-    measure();
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest('a[href^="#"]');
+      if (!a) return;
+      var target = document.getElementById(a.getAttribute('href').slice(1));
+      if (!target) return;
+      var layer = target.closest('.layer');
+      if (!layer) return;
+      e.preventDefault();
+      var y = layerStart(layer);
+      if (target !== layer) {
+        y += target.getBoundingClientRect().top - layer.getBoundingClientRect().top - bar.offsetHeight - 24;
+      }
+      window.scrollTo({ top: Math.max(0, y), behavior: reduced.matches ? 'auto' : 'smooth' });
+      history.replaceState(null, '', a.getAttribute('href'));
+    });
   })();
 </script>
 </body>
