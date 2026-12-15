@@ -87,19 +87,19 @@
   .hero-text { flex: 1 1 25rem; min-width: 0; display: flex; flex-direction: column; gap: 1.4rem; }
   .tag { font-size: .8rem; font-weight: 700; letter-spacing: .14em; color: var(--blue-light); }
   .hero-text h1 span { color: var(--blue-light); }
-  .hero-text p { font-size: 1.2rem; color: var(--slate-text); max-width: 33rem; }
+  .hero-text p { font-size: 1.2rem; color: var(--slate-text); max-width: 29rem; }
   .actions { display: flex; flex-wrap: wrap; gap: .9rem; margin-top: .4rem; }
 
   /* Hero picture. Desktop: Rashid and the app screen sit behind the
      right side of the hero, below the menu, fading in at the top edge.
      Phones and tablets: a cropped version sits under the text instead. */
-  .hero { background: #0A152E; overflow: hidden; }
+  .hero { background: var(--navy); overflow: hidden; }
   .hero > .wrap { position: relative; z-index: 1; }
   .hero::before {
     content: ""; position: absolute; left: 0; right: 0; bottom: 0; top: 5.5rem;
-    background: url(/images/hero-rashid.webp) right bottom / contain no-repeat;
-    -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 12%);
-    mask-image: linear-gradient(to bottom, transparent 0, #000 12%);
+    background: url(/images/hero-paper-to-app.webp) right center / contain no-repeat;
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 12%, #000 82%, transparent 100%);
+    mask-image: linear-gradient(to bottom, transparent 0, #000 12%, #000 82%, transparent 100%);
     pointer-events: none;
   }
   .hero-text { flex: 0 1 34rem; }
@@ -189,7 +189,7 @@
           </div>
         </div>
 
-        <img class="hero-pic-m" src="/images/hero-rashid-phone.webp" alt="Rashid, founder of Layerform, beside an app showing today's jobs" width="970" height="941">
+        <img class="hero-pic-m" src="/images/hero-paper-to-app-phone.webp" alt="A paper job sheet turning into a Today's jobs app, with Rashid, founder of Layerform, standing beside it" width="990" height="660">
       </div>
     </div>
   </section>
