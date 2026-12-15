@@ -77,7 +77,7 @@
   /* Layer 1: navy hero */
   .hero { min-height: 94svh; background: var(--navy); color: var(--white); z-index: 3; }
   .nav { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem 1.5rem; padding: 1.25rem 0; }
-  .brand img { height: 2.25rem; width: auto; }
+  .brand img { height: 2.75rem; width: auto; }
   .links { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem 1.6rem; font-size: .95rem; font-weight: 500; }
   .links a:not(.btn) { color: var(--slate-text); padding: .75rem 0; }
   .links a:not(.btn):hover { color: var(--white); }
@@ -90,21 +90,33 @@
   .hero-text p { font-size: 1.2rem; color: var(--slate-text); max-width: 33rem; }
   .actions { display: flex; flex-wrap: wrap; gap: .9rem; margin-top: .4rem; }
 
-  /* The app window. When the hero picture is chosen, put it in
-     images/ and swap this block for: <img class="hero-pic" src="/images/..." alt="..."> */
-  .win { flex: 1 1 21rem; min-width: 0; border-radius: 20px; background: var(--white); color: var(--navy); padding: 1.1rem; display: flex; flex-direction: column; gap: .9rem; box-shadow: 0 30px 60px rgba(0,0,0,.35); }
-  .win-bar { display: flex; gap: 6px; }
-  .win-bar i { width: 10px; height: 10px; border-radius: 50%; background: #E2E8F0; }
-  .win-head { display: flex; align-items: center; gap: .75rem; }
-  .logo-box { width: 2.75rem; height: 2.75rem; border-radius: 10px; border: 2px dashed #94A3B8; display: flex; align-items: center; justify-content: center; font-size: .62rem; font-weight: 600; color: #475569; text-align: center; line-height: 1.1; }
-  .win-name { font-weight: 700; font-size: 1.2rem; }
-  .tabs { display: flex; flex-wrap: wrap; gap: .5rem; font-size: .875rem; font-weight: 600; }
-  .tabs span { padding: .45rem .85rem; border-radius: 8px; background: #E8EDF5; }
-  .tabs .on { background: var(--blue); color: var(--white); }
-  .tabs .add { background: none; border: 2px dashed #94A3B8; padding: .3rem .8rem; color: #475569; }
-  .row { height: 2.5rem; border-radius: 10px; background: #E8EDF5; }
-  .win-note { font-size: .875rem; color: #475569; }
-  .hero-pic { flex: 1 1 21rem; min-width: 0; border-radius: 20px; }
+  /* Hero picture. Desktop: Rashid and the app screen sit behind the
+     right side of the hero, below the menu, fading in at the top edge.
+     Phones and tablets: a cropped version sits under the text instead. */
+  .hero { background: #0A152E; overflow: hidden; }
+  .hero > .wrap { position: relative; z-index: 1; }
+  .hero::before {
+    content: ""; position: absolute; left: 0; right: 0; bottom: 0; top: 5.5rem;
+    background: url(/images/hero-rashid.webp) right bottom / contain no-repeat;
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 12%);
+    mask-image: linear-gradient(to bottom, transparent 0, #000 12%);
+    pointer-events: none;
+  }
+  .hero-text { flex: 0 1 34rem; }
+  .hero-pic-m { display: none; }
+  @media (max-width: 68rem) {
+    .hero::before { display: none; }
+    .hero-body { flex-direction: column; align-items: stretch; padding-bottom: 0; }
+    .hero-text { flex: none; }
+    .hero-pic-m {
+      display: block; width: 100%; height: auto; max-width: 34rem;
+      margin: 0 calc(-1 * clamp(1.25rem, 5vw, 4.5rem)) -4.5rem auto;
+      -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 18%), linear-gradient(to right, transparent 0, #000 18%);
+      -webkit-mask-composite: source-in;
+      mask-image: linear-gradient(to bottom, transparent 0, #000 18%), linear-gradient(to right, transparent 0, #000 18%);
+      mask-composite: intersect;
+    }
+  }
 
   /* Layer 2: blue admin layer */
   .admin { min-height: 96svh; background: var(--blue); color: var(--white); z-index: 2; justify-content: center; padding-top: 4.5rem; }
@@ -177,13 +189,7 @@
           </div>
         </div>
 
-        <div class="win" role="img" aria-label="An app window with your business name and logo, and tabs for your staff, your jobs and your money">
-          <div class="win-bar" aria-hidden="true"><i></i><i></i><i></i></div>
-          <div class="win-head"><div class="logo-box">Your logo</div><div class="win-name">Your business</div></div>
-          <div class="tabs"><span class="on">Your staff</span><span>Your jobs</span><span>Your money</span><span class="add">+ Anything else</span></div>
-          <div class="row"></div><div class="row" style="width:86%"></div><div class="row"></div>
-          <div class="win-note">Designed around you. Nobody else has this one.</div>
-        </div>
+        <img class="hero-pic-m" src="/images/hero-rashid-phone.webp" alt="Rashid, founder of Layerform, beside an app showing today's jobs" width="970" height="941">
       </div>
     </div>
   </section>
