@@ -129,12 +129,8 @@
     content: ""; position: absolute;
     right: max(clamp(1.25rem, 5vw, 4.5rem), calc((100% - 70rem) / 2));
     top: calc(50% + 2.25rem); transform: translateY(-50%);
-    width: min(46%, 40rem); aspect-ratio: 1350 / 930;
-    background: url(/images/hero-paper-to-app-v2.webp) center / cover no-repeat;
-    -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 10%, #000 88%, transparent 100%), linear-gradient(to right, transparent 0, #000 10%, #000 94%, transparent 100%);
-    -webkit-mask-composite: source-in;
-    mask-image: linear-gradient(to bottom, transparent 0, #000 10%, #000 88%, transparent 100%), linear-gradient(to right, transparent 0, #000 10%, #000 94%, transparent 100%);
-    mask-composite: intersect;
+    width: min(46%, 40rem); aspect-ratio: 1499 / 1015;
+    background: url(/images/hero-paper-to-app-v3.webp) center / contain no-repeat;
     pointer-events: none;
   }
   .hero-text { flex: 0 1 34rem; }
@@ -143,14 +139,7 @@
     .hero::before { display: none; }
     .hero-body { flex-direction: column; align-items: stretch; padding-bottom: 0; }
     .hero-text { flex: none; }
-    .hero-pic-m {
-      display: block; width: 100%; height: auto; max-width: 34rem;
-      margin: 0 calc(-1 * clamp(1.25rem, 5vw, 4.5rem)) -4.5rem auto;
-      -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 18%), linear-gradient(to right, transparent 0, #000 18%);
-      -webkit-mask-composite: source-in;
-      mask-image: linear-gradient(to bottom, transparent 0, #000 18%), linear-gradient(to right, transparent 0, #000 18%);
-      mask-composite: intersect;
-    }
+    .hero-pic-m { display: block; width: 100%; height: auto; max-width: 34rem; margin: 1rem auto 0; }
   }
 
   /* Layer 2: blue admin layer */
@@ -231,7 +220,7 @@
           </div>
         </div>
 
-        <img class="hero-pic-m" src="/images/hero-paper-to-app-phone-v2.webp" alt="A paper job sheet turning into a Today's jobs app, with Rashid, founder of Layerform, standing beside it" width="1320" height="880">
+        <img class="hero-pic-m" src="/images/hero-paper-to-app-v3.webp" alt="A paper job sheet turning into a Today's jobs app, with Rashid, founder of Layerform, standing beside it" width="1499" height="1015">
       </div>
     </div>
     <span class="end" aria-hidden="true"></span>
