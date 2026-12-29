@@ -12,6 +12,8 @@ const server = http.createServer((req, res) =>
     public: '.',
     cleanUrls: true,
     trailingSlash: false,
+    // The new homepage was trialled at /landing. Send old links there home.
+    redirects: [{ source: '/landing', destination: '/', type: 301 }],
     etag: true,
     headers: [
       {
